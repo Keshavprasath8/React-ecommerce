@@ -7,7 +7,7 @@ import board2 from "../assets/img/board2.jpg";
 
 const Carusol = () => {
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full  overflow-hidden">
       <div className="carousel w-full h-[200px] sm:h-[300px] md:h-[400px] lg:h-[500px] xl:h-[625px]">
        
         <div id="slide1" className="carousel-item w-full">

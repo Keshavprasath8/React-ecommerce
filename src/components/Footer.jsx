@@ -3,20 +3,20 @@ import logo from "../assets/img/shopping-bag.gif"
 import { Link } from 'react-router-dom'
 const Footer = () => {
   return (
-    <div>
-        <footer className="footer h-60 flex justify-around gap-10 sm:footer-horizontal bg-base-300 text-base-content p-5">
-  <nav className="flex flex-col gap-3">
-    <h6 className="footer-title text-2xl gap-5">Services</h6>
-    <Link to="/shopping"><a className="link hover:text-gray-500 link-hover text-xl">Shopping</a></Link>
-   < Link to="/cart"> <a className="link hover:text-gray-500 link-hover text-xl">Cart</a></Link>
-   <Link to ="/offers"><a className="link hover:text-gray-500 link-hover text-xl">Offers</a></Link>
+    <div className=''>
+        <footer className="footer h-fit flex flex-col-reverse sm:flex-row items-center justify-center sm:justify-between gap-10 sm:footer-horizontal bg-base-300 text-base-content p-10">
+  <nav className="flex flex-col  justify-center sm:justify-start sm:items-start items-center  gap-3">
+    <h6 className="footer-title text-2xl  gap-5">Services</h6>
+    <Link to="/shopping"><p className="link hover:text-gray-500 link-hover  text-xl">Shopping</p></Link>
+   < Link to="/cart"> <p className="link hover:text-gray-500 link-hover text-xl">Cart</p></Link>
+   <Link to ="/offers"><p className="link hover:text-gray-500 link-hover text-xl">Offers</p></Link>
   </nav>
-  <nav>
+  <nav className="flex flex-col justify-center sm:justify-start sm:items-start items-center  gap-3">
     <h6 className="footer-title text-2xl">Company</h6>
-    <a className="link hover:text-gray-500 link-hover text-xl">About us</a>
-    <a className="link hover:text-gray-500 link-hover text-xl">Contact</a>
+    <a className="link hover:text-gray-500 link-hover text-xl">About us </a>
+    <a className="link hover:text-gray-500 link-hover text-xl">Contact </a>
   </nav>
-  <nav>
+  <nav className="flex flex-col justify-center sm:justify-start sm:items-start items-center  gap-3">
     <h6 className="footer-title text-2xl">Social</h6>
     <div className="grid grid-flow-col gap-4">
       <a className='hover:text-[#66aef1]'  >

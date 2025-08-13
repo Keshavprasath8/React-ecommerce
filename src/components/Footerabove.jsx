@@ -3,9 +3,9 @@ import React from 'react'
 const Footerabove = () => {
   return (
 
-        <div className="stats shadow w-full h-52 bg-[#f8939342] rounded-none">
-  <div className="stat ">
-    <div className="stat-figure text-primary">
+        <div className="stats shadow w-full sm:w-full h-full gap-10 bg-[#f8939342] flex flex-col sm:flex-row rounded-none">
+  <div className="stat flex flex-col ">
+    <div className="stat-figure hidden sm:block text-primary">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -25,8 +25,8 @@ const Footerabove = () => {
     <div className="stat-desc text-2xl">21% more than last month</div>
   </div>
 
-  <div className="stat">
-    <div className="stat-figure text-secondary">
+  <div className="stat flex  flex-col ">
+    <div className="stat-figure  hidden sm:block  text-secondary">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -46,7 +46,7 @@ const Footerabove = () => {
     <div className="stat-desc text-2xl">21% more than last month</div>
   </div>
 
-  <div className="stat">
+  <div className="stat flex flex-col ">
  
     <div className="stat-value  text-3xl font-semibold text-[white]">100%</div>
     <div className="stat-title text-4xl">Delivey done</div>

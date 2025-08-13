@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import { useState } from 'react';
 import cart from "../assets/img/delete.gif"
+import { div } from 'framer-motion/client';
 
 const CartPage = () => {
   const [hoverId, setHoverId] = useState(null);
@@ -40,18 +41,18 @@ const handleRemove= (itemId) => {
   
 
 
-      <div className='fetch flex overflow-hidden flex-wrap gap-10 px-10 py-5 pt-40 pb-22 items-center'>
+      <div className='fetch flex overflow-hidden  flex-wrap gap-10 px-10 py-5 pt-40 pb-22 items-center'>
         {cartItems.length === 0 ? (
-            <>
-            <p className="text-gray-500 text-center  mt-8 text-lg w-full"> <span className='text-3xl text-gray-800'>🛒 Cart is empty</span></p>
+            < div className='flex flex-col h-fit mx-auto mt-66 w-fit items-center justify-center gap-7 '>
+            <p className="text-gray-500 text-center  text-lg w-full"> <span className='text-3xl text-gray-800'>🛒 Cart is empty</span></p>
              <Link to="/shopping" className='text-center mx-auto'><button className='text-center mx-auto p-3 rounded-2xl hover:bg-pink-200 hover:text-black hover:font-semibold border-[2px]'>Go Back to Shopping</button></Link>
-            </>
+            </div>
           
         ) : (
-
-          cartItems.map( (item, index) => {
+<div className='flex h-screen mx-auto w-screen items-center justify-start gap-7 '>
+        { cartItems.map( (item, index) => {
                       return (
-                        <div className='flex flex-col' key={index}>
+                        <div className='flex  flex-col' key={index}>
                           <div className='contain w-fit' key={index}>
                             <div className='card ' id='card'>
                               <div >
@@ -74,10 +75,15 @@ const handleRemove= (itemId) => {
                             </div>
                           </div>
                         </div>
-                       ) } )
+                       ) 
+        } 
+                       )}
+</div>
+
+                        
         )}
       </div>
-            <div className='flex fixed top-[65px] bg-gray-700 justify-between w-screen px-5 py-4'>
+            <div className='flex fixed bottom-0 bg-gray-700 justify-between w-screen px-5 py-4'>
         <h2 className="text-2xl font-bold">Cart ({cartItems.length} items)</h2>
         <h3 className="text-right text-xl font-semibold">Total: ${totalPrice.toFixed(2)}</h3>
       </div>

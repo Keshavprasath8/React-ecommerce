@@ -10,15 +10,17 @@ import { useState, useEffect } from 'react';
  import cart from "../assets/img/cart1.gif";
  import { motion, useScroll } from "framer-motion";
 import Footerabove from './Footerabove';
+import Cate from './Cate';
  
  const FetchPage = () => {
 const dispatch = useDispatch();
+const [page, setPage] = useState(1);
 const [data, setData] = useState([]);
 const [hoverId, setHoverId] = useState(null);
  const { scrollYProgress } = useScroll();
 const fetchData = async () => {
   try {
-    const response = await fetch('https://fakestoreapi.in/api/products');
+    const response = await fetch(`https://fakestoreapi.in/api/products?page=${page}&limit=8`);
     const result = await response.json();
     setData(result.products);
     console.log("Data Fetched:", result);
@@ -29,7 +31,7 @@ const fetchData = async () => {
   };
 useEffect(() => {
   fetchData();
-  }, []);
+  }, [page]);
 const handle = (item) => {
    dispatch(cartto({
      id: item.id,
@@ -43,48 +45,60 @@ const handle = (item) => {
        <Navbar />
       <style>{`
         .fetch {
-          background: linear-gradient(to right, #f8cdda, #1d2b64);
+          background: #052a75;
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-attachment: fixed;
         }
       `}</style>
 
    
       <Hero />
+      <Cate />
       <motion.div
         className="progress-bar"
         style={{ scaleX: scrollYProgress }}
       />
       <div className=' py-10 px-4'>
-        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 place-items-center'>
+        <div className='grid bg-[#b0d952] py-6 px-4 rounded-3xl grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 place-items-center'>
           {data.map((item) => (
-            <div key={item.id} className='bg-[#ffffff41] rounded-[25px] shadow-lg p-4 w-full max-w-xs transition-transform duration-300 hover:scale-105'>
+            <div key={item.id} className='bg-[#ffffffd0] rounded-[25px] shadow-lg p-4 w-full max-w-xs transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-[#ffffff90]'>
               <img src={item.image} alt={item.title} className='h-60 w-full shadow-xl rounded-[25px] mb-4' />
               
               <Link to={`/products/${item.id}`}>
-                <h2 className='text-lg font-semibold text-center text-black mb-2'>
+                <h2 className='text-lg font-semibold text-center text-[#052a75] mb-2'>
                   {item.title.length > 40 ? item.title.substring(0, 40) + "..." : item.title}
                 </h2>
               </Link>
 
-              <h3 className='text-md text-center text-black mb-4'>Price: ${item.price}</h3>
-
+              <h3 className='text-md text-center text-xl text-black mb-4'>Price: ${item.price}</h3>
+              
               <button
-                className='w-full flex items-center justify-center gap-2 py-2 border-0 border-black rounded-full bg-white text-black hover:bg-gray-100 transition-all duration-300'
+                className='w-full  font-[Arimo] font-[500] text-shadow-accent flex items-center justify-center gap-2 py-2 border-0 border-black rounded-full bg-[#052a75] text-[#ffffff] hover:bg-gray-100 transition-all duration-300 hover:text-[#052a75] hover:border-[#052a75]'
                 onMouseEnter={() => setHoverId(item.id)}
                 onMouseLeave={() => setHoverId(null)}
                 onClick={() => handle(item)}
               >
                 {hoverId === item.id ? (
                   <>
-                    <img src={cart} alt="cart" className='w-5 h-5' />
+                    <img src={cart} alt="cart" className='w-6 h-6' />
                     Add to Cart
                   </>
                 ) : (
                   "Add to Cart"
                 )}
               </button>
+
             </div>
+            
           ))}
+
       </div>
+<div className="join text-white  justify-center mt-5 items-center flex">
+  <button className="join-item btn" onClick={() => setPage( page == 1 ? 1 : page - 1)}>«</button>
+  <button className="join-item btn">Page {page}</button>
+  <button className="join-item btn" onClick={() => setPage(page + 1)}>»</button>
+</div>
       </div>
       <Footerabove />
     <Footer />

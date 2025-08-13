@@ -1,72 +1,107 @@
+import { useEffect } from "react";
+import { initFlowbite } from "flowbite";
 
-import React from 'react'
-import offer1 from "../assets/img/offer1.jpg"
-import offer2 from "../assets/img/offer2.jpg"
-import offer3 from "../assets/img/offer3.jpg"
-import offer4 from "../assets/img/offer4.jpg"
-import offer5 from "../assets/img/offer5.png"
-import offer6 from "../assets/img/offer6.jpg"
+// import offer1 from "../assets/img/curosal/bo1.jpg"
+import offer2 from "../assets/img/curosal/bo6.jpg"
+import offer3 from "../assets/img/curosal/bo2.jpg"
+import offer4 from "../assets/img/curosal/bo3.jpg"
+import offer5 from "../assets/img/curosal/bo4.jpg"
+import offer6 from "../assets/img/curosal/bo5.jpg"
+import { Link } from "react-router-dom";
 
-import { Link } from 'react-router-dom'
+export default function OfferCarousel() {
+  useEffect(() => {
+    initFlowbite(); // Initializes carousel functionality
+  }, []);
 
-const Hero = () => {
   return (
-    <div className="mt-16">
+    
+    <div className="relative px-4 z-0 mt-25 w-full" data-carousel="slide">
 
+      <div className="relative h-56 overflow-hidden rounded-4xl  md:h-96">
+        {[offer3,offer2, offer4, offer5, offer6].map((img, index) => (
+         <Link to="/offers">
+                   <div
+            className={`${
+              index === 0 ? "block" : "hidden"
+            } duration-700 ease-in-out`}
+            data-carousel-item
+            key={index}
+          >
+            <img
+              src={img}
+              className="absolute block w-full object-cover h-full"
+              alt={`Slide ${index + 1}`}
+            />
+          </div>
+         </Link>
 
-<div className='flex h-1/2 justify-center'>
+        ))}
+      </div>
 
-<div className="carousel  w-screen">
-  
-  <div id="slide1" className="carousel-item bg-blue-950 justify-end flex  w-screen">
-   <Link to="/offers">
-     <div className="hero min-h-screen" style={{backgroundImage:`url(${offer5})`,backgroundSize:"cover"}}>
-     <div className="hero-overlay w-screen justify-end"></div>
-  </div>
-    </Link>
-  </div>
+      {/* Indicators */}
+      <div className="absolute  z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <button
+            key={i}
+            type="button"
+            className="w-3 h-3 rounded-full bg-[#f5f5f5] "
+            aria-current={i === 0 ? "true" : "false"}
+            aria-label={`Slide ${i + 1}`}
+            data-carousel-slide-to={i}
+          ></button>
+        ))}
+      </div>
 
+      {/* Prev button */}
+      <button
+        type="button"
+        className="absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        data-carousel-prev
+      >
+        <span className="inline-flex items-center justify-center w-10 h-10 rounded-full group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white">
+          <svg
+            className="w-4 h-4 text-white"
+            fill="none"
+            viewBox="0 0 6 10"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M5 1 1 5l4 4"
+            />
+          </svg>
+          <span className="sr-only">Previous</span>
+        </span>
+      </button>
 
-  <div id="slide2" className="carousel-item bg-blue-950 justify-end flex  w-screen">
-   <Link to="/offers">
-     <div className="hero min-h-screen" style={{backgroundImage:`url(${offer4})`,backgroundSize:"cover"}}>
-     <div className="hero-overlay w-screen justify-end"></div>
-  </div>
-    </Link>
-  </div>
-
-
-  <div id="slide3" className="carousel-item bg-blue-950 justify-end flex  w-screen">
-   <Link to="/offers">
-     <div className="hero min-h-screen" style={{backgroundImage:`url(${offer3})`,backgroundSize:"cover"}}>
-     <div className="hero-overlay w-screen justify-end"></div>
-  </div>
-    </Link>
-  </div>
-
-
-  <div id="slide4" className="carousel-item bg-blue-950 justify-end flex  w-screen">
-   <Link to="/offers">
-     <div className="hero min-h-screen" style={{backgroundImage:`url(${offer2})`,backgroundSize:"cover"}}>
-     <div className="hero-overlay w-screen justify-end"></div>
-  </div>
-    </Link>
-  </div>
-
-
-  <div id="slide5" className="carousel-item bg-blue-950 justify-end flex  w-screen">
-   <Link to="/offers">
-     <div className="hero min-h-screen" style={{backgroundImage:`url(${offer1})`,backgroundSize:"cover"}}>
-     <div className="hero-overlay w-screen justify-end"></div>
-  </div>
-    </Link>
-  </div>
-
-
-</div>
-</div>
-</div>
-  )
+      {/* Next button */}
+      <button
+        type="button"
+        className="absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        data-carousel-next
+      >
+        <span className="inline-flex items-center justify-center w-10 h-10 rounded-full  group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white">
+          <svg
+            className="w-4 h-4 text-white"
+            fill="none"
+            viewBox="0 0 6 10"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="m1 9 4-4-4-4"
+            />
+          </svg>
+          <span className="sr-only">Next</span>
+        </span>
+      </button>
+    </div>
+  );
 }
-
-export default Hero
